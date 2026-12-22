@@ -1,91 +1,134 @@
-# Federated Learning from Scratch: Non-IID Data and Homomorphic Encryption
+# Privacy-Preserving Federated Fine-Tuning of an LLM with Homomorphic Encryption
 
-A from-scratch implementation of **Federated Averaging (FedAvg)** in PyTorch, with no federated learning library.
-It studies two core problems of federated learning:
+Five clients jointly fine-tune a large language model (**Qwen2.5-0.5B**) **without sharing their data**,
+and the server that combines their updates **cannot read those updates**, because they are encrypted with
+**CKKS homomorphic encryption**.
 
-1. **Non-IID data:** how much accuracy is lost when each client sees only part of the classes?
-2. **Privacy:** what does it cost to aggregate client updates under **homomorphic encryption (CKKS)**, so the server never sees them?
+The project is built from scratch in PyTorch, step by step: from Federated Averaging (FedAvg) on MNIST,
+to federated **LoRA** fine-tuning of an LLM, to **encrypted** aggregation of the LoRA updates.
 
-All experiments use MNIST, 5 clients, and a small 2-layer network (101,770 weights), and run on a laptop CPU.
+![Architecture](architecture.png)
 
 ---
 
-## Results at a glance
+## Why this matters
 
-| Experiment | Setting | Global accuracy |
-|---|---|---|
-| Centralized baseline | All data in one place, 3 epochs | 90.12% |
-| FedAvg, IID | 5 clients, random mixed data, 10 rounds | 89.36% |
-| FedAvg, non-IID | 5 clients, **2 digits each**, 10 rounds | **77.04%** |
-| FedAvg, plain | IID, 5 rounds | 86.55% |
-| FedAvg, **CKKS-encrypted** | IID, 5 rounds | **86.55%** |
+Hospitals, banks and companies want to train AI on sensitive data they are not allowed to share.
+**Federated learning** keeps the data where it is and shares only model updates.
+But updates can still leak information about the data, so here the updates are also **encrypted**:
+the server averages them blindly, using only a public key.
+
+**LoRA** is what makes this practical for an LLM: clients train and share only **0.11%** of the weights
+(2.2 MB instead of ~2 GB), so encrypting them is cheap.
+
+---
+
+## Results at a glance (LLM: Qwen2.5-0.5B on AG News, 4 topics, 5 clients)
+
+| Experiment | Test accuracy |
+|---|---|
+| Before fine-tuning | 22.0% |
+| Centralized LoRA fine-tuning (all data in one place) | **85.8%** |
+| Federated LoRA, IID data, 3 rounds | **81.8%** |
+| Federated LoRA, extreme non-IID (1 topic per client), 3 rounds | **33.0%** |
+| Federated LoRA, plain aggregation, 3 rounds | 82.0% |
+| Federated LoRA, **CKKS-encrypted** aggregation, 3 rounds | **82.2%** |
 
 **Cost of encryption (per round, 5 clients):**
 
 | | Plain | Encrypted (CKKS) |
 |---|---|---|
-| Aggregation time | under 1 ms | 1.27 s |
-| Message size per client | 0.41 MB | 8.29 MB (≈20×) |
-| Server can read client weights? | Yes | No |
+| Aggregation time | 0.008 s | 6.66 s (≈4% of a 150 s training round) |
+| Message size per client | 2.2 MB | 44.1 MB (≈20×) |
+| Max error vs exact average | 0 | 1.2 × 10⁻⁴ |
+| Server can read client updates? | Yes | **No** |
 
 ---
 
 ## Key findings
 
-**1. FedAvg nearly matches centralized training on IID data.**
-With data split randomly across 5 clients, FedAvg reached 89.4% vs 90.1% for centralized training, without the data ever leaving the clients.
+**1. LoRA makes LLM fine-tuning cheap enough for federated learning.**
+Training only 544,256 of 494M weights (0.11%) took accuracy from 22% to 85.8% in 87 seconds on one T4 GPU.
+Each client sends 2.2 MB instead of ~2 GB: **908× less data**.
 
-![FedAvg with 5 clients](day2_fedavg.png)
+![LoRA fine-tuning](day5_lora_finetune.png)
 
-**2. Non-IID data costs about 12% accuracy.**
-When each client holds only 2 digits, each client's own model scores only ~20% on the full test set: it can only predict its own 2 digits, and it forgets the others every round (*client drift*).
-Averaging still combines the clients' knowledge (77% globally), but learning is slower and plateaus far below the IID case.
+**2. Federated LoRA nearly matches centralized training on IID data.**
+With 400 private headlines per client, the global model reached 81.8% after 3 rounds (vs 85.8% centralized),
+and it beat every individual client in each round. The curve was still rising, so more rounds should close the gap.
 
-![Data split](day3_data_split.png)
+**3. Extreme non-IID data almost breaks plain FedAvg.**
+When each client holds only one topic, each client's own model scores ~25%: it learns to always predict its own topic.
+Averaging these one-sided models reached only 33%, a **48.8-point drop** from IID
+(much larger than the 12-point drop seen on MNIST with 2 classes per client).
+This motivates drift-reducing methods such as FedProx or SCAFFOLD.
+
+![Federated LoRA](day6_federated_lora.png)
+
+**4. Homomorphic encryption keeps accuracy and costs little time, but more bandwidth.**
+Each client encrypts its LoRA update into 133 CKKS ciphertexts. The server, holding only a public context,
+sums them and multiplies by 1/N. Accuracy was unchanged (82.0% vs 82.2%; the difference is CKKS rounding noise),
+aggregation took 6.7 s per round, and messages grew 20×.
+
+![Encrypted federated LoRA](day7_encrypted_federated_lora.png)
+
+---
+
+## Foundation: FedAvg from scratch on MNIST
+
+Before the LLM, the same ideas were built and tested on MNIST with a small network (101,770 weights), on a laptop CPU.
+
+| Experiment | Global accuracy |
+|---|---|
+| Centralized baseline (3 epochs) | 90.12% |
+| FedAvg, IID, 5 clients, 10 rounds | 89.36% |
+| FedAvg, non-IID (2 digits per client), 10 rounds | 77.04% |
+| FedAvg, plain vs CKKS-encrypted, 5 rounds | 86.55% vs 86.55% |
+
+![FedAvg](day2_fedavg.png)
+![Non-IID data split](day3_data_split.png)
 ![IID vs non-IID](day3_iid_vs_noniid.png)
-
-**3. Homomorphic encryption preserves accuracy but costs time and bandwidth.**
-Using CKKS (via TenSEAL), each client encrypts its weights in 25 ciphertexts of 4,096 values.
-The server sums them and multiplies by 1/N using only a **public** context (no secret key), so it computes the average without ever seeing any weights.
-Accuracy was identical in every round, while aggregation became ~1.3 s per round and messages ~20× larger.
-
 ![Plain vs encrypted](day4_plain_vs_encrypted.png)
 
 ---
 
 ## Limitations and next steps
 
-- **Single shared key:** all clients share one secret key. A client colluding with the server could decrypt others' updates. *Next: multi-key or threshold HE.*
-- **No robustness:** encryption hides updates, so the server cannot detect poisoned updates. *Next: poisoning attacks and robust aggregation.*
-- **Small model:** next, apply the same pipeline to **LoRA fine-tuning of a small LLM**, where only the adapter weights are encrypted.
-- **Non-IID fixes:** compare FedAvg with FedProx or SCAFFOLD on the non-IID split.
+- **Single shared secret key:** all clients share one CKKS key, so a client colluding with the server could decrypt others' updates. *Next: multi-key or threshold HE.*
+- **Bandwidth:** encrypted messages are ~20× larger. *Next: quantize or pack LoRA updates before encryption.*
+- **Non-IID failure:** plain FedAvg collapses under extreme label skew. *Next: FedProx, fewer local steps, and realistic (milder) skew.*
+- **No defence against poisoning:** encryption hides updates, so the server cannot inspect them for malicious clients. *Next: robust aggregation under encryption.*
+- **Next application:** routing bank customer complaints across 5 banks, with federated RAG and a web demo.
 
 ---
 
 ## Files
 
-| File | What it does |
-|---|---|
-| `day1_train_mnist.py` | Centralized training baseline (the training loop) |
-| `day1_with_graphs.py` | The same, with learning curves and predictions plotted |
-| `day2_fedavg.py` | FedAvg from scratch, 5 IID clients |
-| `day3_noniid.py` | IID vs non-IID (2 digits per client) comparison |
-| `day4_encrypted_fedavg.py` | CKKS-encrypted aggregation vs plain FedAvg |
+| File | What it does | Runs on |
+|---|---|---|
+| `day1_train_mnist.py`, `day1_with_graphs.py` | Centralized training baseline | Laptop CPU |
+| `day2_fedavg.py` | FedAvg from scratch, 5 IID clients | Laptop CPU |
+| `day3_noniid.py` | IID vs non-IID comparison | Laptop CPU |
+| `day4_encrypted_fedavg.py` | CKKS-encrypted vs plain FedAvg | Laptop CPU |
+| `day5_lora_finetune.ipynb` | LoRA fine-tuning of Qwen2.5-0.5B | Kaggle GPU (T4) |
+| `day6_federated_lora.ipynb` | Federated LoRA, IID vs non-IID | Kaggle GPU (T4) |
+| `day7_encrypted_federated_lora.ipynb` | CKKS-encrypted federated LoRA | Kaggle GPU (T4) |
 
 ## How to run
 
+**MNIST scripts (laptop):**
 ```bash
 pip install -r requirements.txt
 python day2_fedavg.py
-python day3_noniid.py
-python day4_encrypted_fedavg.py
 ```
 
-MNIST downloads automatically on the first run. Each script takes about 3–10 minutes on a laptop CPU.
+**LLM notebooks:** open them on Kaggle (File → Import Notebook), set *Accelerator = GPU T4* and *Internet = On*, then *Run all*.
 
 ## References
 
 - McMahan et al., *Communication-Efficient Learning of Deep Networks from Decentralized Data* (FedAvg), AISTATS 2017
+- Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, ICLR 2022
 - Phong et al., *Privacy-Preserving Deep Learning via Additively Homomorphic Encryption*, IEEE TIFS 2018
 - Cheon et al., *Homomorphic Encryption for Arithmetic of Approximate Numbers* (CKKS), ASIACRYPT 2017
-- TenSEAL library: https://github.com/OpenMined/TenSEAL
+- Li et al., *Federated Optimization in Heterogeneous Networks* (FedProx), MLSys 2020
+- TenSEAL: https://github.com/OpenMined/TenSEAL
