@@ -1,0 +1,138 @@
+[
+  {
+    "team": "Credit card",
+    "title": "Disputing a credit card billing error",
+    "text": "A charge billed twice, a charge for the wrong amount, or a payment that was not credited is a billing error. Send a written dispute to the card issuer's billing-error address so that it arrives within 60 days after the first statement showing the error was sent. Include your name, account number, the charge, and why it is wrong.",
+    "source": "Fair Credit Billing Act; Regulation Z, 12 CFR 1026.13",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/",
+    "id": 0
+  },
+  {
+    "team": "Credit card",
+    "title": "What the card issuer must do after a dispute",
+    "text": "The card issuer must acknowledge your billing-error notice in writing within 30 days of receiving it, unless it resolves the problem sooner. It must then investigate and either correct the error or explain why the bill is correct within two complete billing cycles, and never more than 90 days.",
+    "source": "Fair Credit Billing Act; Regulation Z, 12 CFR 1026.13",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/",
+    "id": 1
+  },
+  {
+    "team": "Credit card",
+    "title": "Paying while a card charge is disputed",
+    "text": "While a billing error is being investigated, you do not have to pay the disputed amount or related charges, but you should keep paying the parts of the bill you do not dispute. Keep copies of your letter and receipts.",
+    "source": "Federal Trade Commission guidance on the Fair Credit Billing Act",
+    "url": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges",
+    "id": 2
+  },
+  {
+    "team": "Bank account",
+    "title": "Reporting an error on a bank account or debit card",
+    "text": "Errors on electronic transfers, such as a debit card charge taken twice, an ATM that gave the wrong amount, or an unauthorized transfer, can be reported to your bank orally or in writing. Report it no later than 60 days after the bank sent the statement that first shows the error, and include the type, date and amount if you can.",
+    "source": "Electronic Fund Transfer Act; Regulation E, 12 CFR 1005.11",
+    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+    "id": 3
+  },
+  {
+    "team": "Bank account",
+    "title": "How fast a bank must investigate a transfer error",
+    "text": "The bank must investigate promptly and decide whether an error happened within 10 business days. It must tell you the result within 3 business days after finishing, and fix a confirmed error within 1 business day. If it needs more time, it can take up to 45 days, but only if it provisionally credits the disputed amount to your account within 10 business days.",
+    "source": "Electronic Fund Transfer Act; Regulation E, 12 CFR 1005.11(c)",
+    "url": "https://www.law.cornell.edu/cfr/text/12/1005.11",
+    "id": 4
+  },
+  {
+    "team": "Bank account",
+    "title": "When a bank freezes or closes an account",
+    "text": "Banks may restrict an account, for example when they suspect fraud. Ask the bank in writing why the account was restricted, what documents it needs from you, and when you will get access to your money. Keep a record of every contact. If the bank does not respond, you can submit a complaint to the CFPB.",
+    "source": "CFPB consumer guidance",
+    "url": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/",
+    "id": 5
+  },
+  {
+    "team": "Debt collection",
+    "title": "Disputing a debt you do not owe",
+    "text": "If a debt collector contacts you about a debt that is not yours or has the wrong amount, dispute it in writing. If your written dispute is sent within 30 days of receiving the validation notice, the collector must stop collecting until it sends you verification that responds to your dispute.",
+    "source": "Fair Debt Collection Practices Act; CFPB Ask CFPB 338",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-still-collect-a-debt-after-ive-disputed-it-en-338/",
+    "id": 6
+  },
+  {
+    "team": "Debt collection",
+    "title": "What a debt collector must tell you",
+    "text": "A debt collector must give you validation information about the debt, usually in its first message or within five days after it. This includes the name of the creditor, the current amount, an itemization of interest, fees, payments and credits, and the end date of the period in which you can dispute the debt.",
+    "source": "CFPB debt collection rule (Regulation F); Ask CFPB 331",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-information-does-a-debt-collector-have-to-give-me-about-the-debt-en-331/",
+    "id": 7
+  },
+  {
+    "team": "Debt collection",
+    "title": "Keeping records of debt collector contact",
+    "text": "Keep every letter and message from the debt collector, and write down the dates and times of calls and what was said. If the disputed debt also appears on your credit report, you can dispute it with the credit reporting companies as well.",
+    "source": "CFPB consumer guidance on debt collection",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-still-collect-a-debt-after-ive-disputed-it-en-338/",
+    "id": 8
+  },
+  {
+    "team": "Credit reporting",
+    "title": "Disputing an error on your credit report",
+    "text": "If your credit report shows an account you never opened, a wrong balance, or a late payment that is not yours, file a dispute with the credit reporting company that shows the error, and explain what is wrong with copies of supporting documents. You can also dispute directly with the company that supplied the information.",
+    "source": "Fair Credit Reporting Act, 15 U.S.C. 1681i; CFPB guidance",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+    "id": 9
+  },
+  {
+    "team": "Credit reporting",
+    "title": "How long a credit reporting company has to investigate",
+    "text": "A credit reporting company generally must investigate your dispute within 30 days, and must correct or delete information that is inaccurate, incomplete or cannot be verified. It must tell you the results in writing.",
+    "source": "Fair Credit Reporting Act, 15 U.S.C. 1681i",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+    "id": 10
+  },
+  {
+    "team": "Credit reporting",
+    "title": "Accounts you never opened (possible identity theft)",
+    "text": "An account on your report that you never opened can be a sign of identity theft. Dispute it with the credit reporting company, consider placing a fraud alert or credit freeze, and report the identity theft to the FTC at IdentityTheft.gov to get a recovery plan.",
+    "source": "FTC and CFPB guidance on identity theft",
+    "url": "https://www.identitytheft.gov/",
+    "id": 11
+  },
+  {
+    "team": "Loans",
+    "title": "Reporting an error to your mortgage servicer",
+    "text": "If your mortgage servicer applied a payment wrongly, charged a fee it should not have, or made another servicing error, send a written notice of error to the servicer's designated address. The servicer must acknowledge it within five business days and generally answer within 30 business days, by correcting the error or explaining why there was none. Keep making scheduled payments while you wait.",
+    "source": "RESPA; Regulation X, 12 CFR 1024.35; CFPB Ask CFPB 1855",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-notice-of-error-en-1855/",
+    "id": 12
+  },
+  {
+    "team": "Loans",
+    "title": "Payments applied to the wrong loan",
+    "text": "If a loan servicer applies your payment to the wrong loan or the wrong month, write to the servicer with the payment date, amount and confirmation number, and ask it to correct how the payment was applied. Ask for an updated payment history and keep copies of everything you send.",
+    "source": "CFPB consumer guidance on loan servicing",
+    "url": "https://www.consumerfinance.gov/consumer-tools/student-loans/",
+    "id": 13
+  },
+  {
+    "team": "Loans",
+    "title": "Problems with federal student loan servicers",
+    "text": "For federal student loans, first contact your loan servicer. If the problem is not solved, you can submit a complaint to Federal Student Aid through its feedback and ombudsman service at StudentAid.gov.",
+    "source": "Federal Student Aid (U.S. Department of Education)",
+    "url": "https://studentaid.gov/feedback-ombudsman",
+    "id": 14
+  },
+  {
+    "team": "General",
+    "title": "If the company does not respond",
+    "text": "If a bank or financial company does not respond or does not fix the problem, you can submit a complaint to the Consumer Financial Protection Bureau. The CFPB forwards your complaint to the company, gives you a tracking number, and keeps you updated on its status.",
+    "source": "Consumer Financial Protection Bureau",
+    "url": "https://www.consumerfinance.gov/complaint/",
+    "id": 15
+  },
+  {
+    "team": "General",
+    "title": "Keep a complaint record",
+    "text": "For any financial complaint, keep a written record: dates, amounts, transaction or reference numbers, copies of letters and emails, and notes of every phone call. Written disputes, sent in a way you can prove, protect your rights better than phone calls alone.",
+    "source": "CFPB and FTC consumer guidance",
+    "url": "https://www.consumerfinance.gov/complaint/",
+    "id": 16
+  }
+]
